@@ -2,6 +2,8 @@
     <ul>
         @for (t of todos.value(); track t.id) {
             <li>{{t.title}}</li>
+        } @empty {
+            <li>no todos</li>
         }
     </ul>
 } @else if (todos.error()) {
