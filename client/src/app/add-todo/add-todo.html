@@ -7,10 +7,10 @@
 
     @if (todoForm.title().touched()) {
         @for (error of todoForm.title().errors(); track error) {
-            <p role="alert">title error {{error.message}}</p>
+            <p role="alert">{{error.message}}</p>
         }
     }
     @for (error of todoForm().errors(); track error) {
-        <p role="alert">form error {{error.message}}</p>
+        <p role="alert">{{error.message}}</p>
     }
 </form>
