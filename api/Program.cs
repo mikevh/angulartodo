@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.services.AddDbContext<TodoContext>(options =>
+builder.Services.AddDbContext<TodoContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=todo.db"));
-builder.services.AddValidation();
+builder.Services.AddValidation();
 
 var app = builder.Build();
 
