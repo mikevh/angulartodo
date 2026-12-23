@@ -1,0 +1,11 @@
+@if(todos.hasValue()) {
+    <ul>
+        @for (t of todos.value(); track t.id) {
+            <li><{{t.title}}</li>
+        }
+    </ul>>
+} @else if (todos.error()) {
+    <p>there was an error</p>
+} @else {
+    <p>loading...</p>
+}
