@@ -1,3 +1,4 @@
+<app-add-todo (added)="todos.reload()"></app-add-todo>
 @if(todos.hasValue()) {
     <ul>
         @for (t of todos.value(); track t.id) {

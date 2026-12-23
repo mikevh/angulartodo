@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { httpResource } from '@angular/common/http'
+import { AddTodo } from '../add-todo/add-todo';
 
 interface Todo {
   id: number;
@@ -8,7 +9,7 @@ interface Todo {
 }
 
 @Component({
-  imports: [],
+  imports: [AddTodo],
   selector: 'app-todo-list',
   styleUrl: './todo-list.css',
   templateUrl: './todo-list.html',
