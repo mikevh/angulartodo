@@ -1,7 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { TodoApi } from '../todo-api';
 import { Component, inject, output, signal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, pattern, required } from '@angular/forms/signals';
-import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [FormField, FormRoot],
@@ -10,7 +9,7 @@ import { firstValueFrom } from 'rxjs';
   templateUrl: './add-todo.html',
 })
 export class AddTodo {
-  private readonly http = inject(HttpClient);
+  private readonly todoApi = inject(TodoApi);
   readonly added = output<void>();
   private readonly model = signal({ title: '' });
 
@@ -25,7 +24,7 @@ export class AddTodo {
       submission: {
         action: async (field) => {
           try {
-            await firstValueFrom(this.http.post('/api/todos', this.model()));
+            await this.todoApi.create(this.model().title);
           } catch {
             return { kind: 'server', message: 'error saving the todo' };
           }

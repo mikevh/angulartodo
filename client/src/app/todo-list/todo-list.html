@@ -1,8 +1,16 @@
 <app-add-todo (added)="todos.reload()"></app-add-todo>
+@if(actionError()) {
+    <p role="alert">{{ actionError() }}</p>
+}
 @if(todos.hasValue()) {
     <ul>
         @for (t of todos.value(); track t.id) {
-            <li>{{t.title}}</li>
+            <li>
+                <label [class.done]="t.isDone">
+                    <input #box type="checkbox" [checked]="t.isDone" (change)="toggle(t, box)" />{{t.title}}
+                </label>
+                <button type="button" [attr.aria-label]="'Delete' + t.title" (click)="remove(t)">Delete</button>
+            </li>
         } @empty {
             <li>no todos</li>
         }
