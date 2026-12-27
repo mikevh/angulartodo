@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-builder.Services.AddDbContext<TodoContext>(o => o.UseSqlite(connectionString));
+builder.Services.AddDbContext<TodoContext>(o => o.UseSqlServer(connectionString));
 builder.Services.AddValidation();
 
 var app = builder.Build();
