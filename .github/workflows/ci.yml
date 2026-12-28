@@ -1,0 +1,27 @@
+name: CI
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build API
+        run: dotnet build api
+
+      - name: Test and build angular app
+        working-directory: client
+        run: |
+          npm ci
+          npm test -- --watch=false
+          npm run build
