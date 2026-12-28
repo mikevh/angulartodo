@@ -25,3 +25,13 @@ jobs:
           npm ci
           npm test -- --watch=false
           npm run build
+      - name : Package app
+        run: |
+          dotnet publish api -c Release -o publish
+          mkdir -p public/wwwroot
+          cp -r client/dist/client/browser/. publish/wwwroot/
+      
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: publish
