@@ -12,7 +12,10 @@ builder.Services.AddValidation();
 
 var app = builder.Build();
 
+app.UseStaticFiles();
 app.MapTodoEndpoints();
+app.MapFallback("/api/{**path}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 
 app.Run();
 
