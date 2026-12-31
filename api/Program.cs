@@ -19,6 +19,7 @@ builder.Services.AddIdentityCore<AppUser>(o =>
     })
     .AddEntityFrameworkStores<TodoContext>()
     .AddSignInManager();
+builder.Services.Configure<IdentityPasskeyOptions>(o => o.ResidentKeyRequirement = "required");
 
 var app = builder.Build();
 

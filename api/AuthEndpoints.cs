@@ -15,6 +15,27 @@ public static class AuthEndpoints
         group.MapGet("/me", Me);
         group.MapPost("/register/options", RegisterOptions);
         group.MapPost("/register", Register);
+        group.MapPost("/login/options", LoginOptions);
+        group.MapPost("/login", Login);
+        group.MapPost("/logout", Logout);
+    }
+
+    private static async Task<ContentHttpResult> LoginOptions(SignInManager<AppUser> signIn)
+    {
+        var options = await signIn.MakePasskeyRequestOptionsAsync(null);
+        return TypedResults.Content(options, "application/json");
+    }
+
+    private static async Task<NoContent> Logout(SignInManager<AppUser> signIn)
+    {
+        await signIn.SignOutAsync();
+        return TypedResults.NoContent();
+    }
+
+    private static async Task<Results<NoContent, UnauthorizedHttpResult>> Login(LoginRequest req, SignInManager<AppUser> signIn)
+    {
+        var result = await signIn.PasskeySignInAsync(req.CredentialJson);
+        return result.Succeeded ? TypedResults.NoContent() : TypedResults.Unauthorized();
     }
 
     private static async Task<Results<NoContent, BadRequest<string>, StatusCodeHttpResult>> Register(
@@ -93,3 +114,4 @@ public static class AuthEndpoints
 public record MeResponse(string Username, bool? RegistrationEnabled);
 public record RegisterOptionsRequest([Required, MaxLength(64), RegularExpression(@"^[a-zA-Z0-9._@+-]+$")] string UserName);
 public record RegisterRequest([Required] string CredentialJson);
+public record LoginRequest([Required] string CredentialJson);
